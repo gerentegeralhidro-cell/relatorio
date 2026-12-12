@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório diário – indústria e obras</title>
+<meta name="claude:search" content="App de celular para relatórios diários de uma empresa de saneamento: indústria de equipamentos em fibra e obras de campo. O líder escolhe o pedido ou a obra, marca as etapas feitas no dia, o percentual sai calculado e o relatório é enviado pelo WhatsApp e guardado. Uma aba de acompanhamento mostra o último percentual de cada equipamento e frente de obra. Também chamado de boletim diário, checklist de produção ou diário de obra.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Relatório Hidro">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Relatório Hidro">
+<meta name="theme-color" content="#1F4E78">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--ink:#0d2a5c;--mut:#5a6b85;--acc:#1F4E78;--and:#e39a1c;--card:#fff;--line:#dfe6ef;--ok:#1f9a5f;--warn:#b86b00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;margin:0}
+h1{font-size:22px}
+h2{font-size:17px}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:#fff;border:1px solid #c9d3e0;border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
+:focus-visible{outline:3px solid #7fe3b0;outline-offset:2px}
+button{min-height:44px;border-radius:8px;border:1px solid #c9d3e0;background:#fff;padding:8px 14px;cursor:pointer;font-weight:bold}
+.main{max-width:1240px;margin:0 auto;padding:12px 12px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#capa{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;text-align:center;overflow:auto}
+#capa[hidden]{display:none}
+#capa img{width:min(80vw,340px);height:auto}
+#capa .cp-t{font-size:23px;font-weight:bold;color:#1F4E78;margin:18px 0 2px}
+#capa .cp-d{color:#5b6b7d;font-size:15px;text-transform:capitalize}
+#capa .cp-b{display:flex;flex-direction:column;gap:12px;width:min(90vw,380px);margin-top:22px}
+#capa .cp-b button{min-height:64px;border:0;border-radius:12px;background:#1F4E78;color:#fff;text-align:left;padding:10px 18px;font-size:17px;box-shadow:0 2px 6px rgba(31,78,120,.25)}
+#capa .cp-b button small{display:block;font-weight:normal;font-size:13px;opacity:.85;margin-top:2px}
+#capa .cp-b button.ob2{background:#2e7d5b}
+#capa .cp-b button.ac2{background:#fff;color:#1F4E78;border:2px solid #1F4E78;box-shadow:none}
+#capa .cp-r{font-size:12px;color:#8a97a6;margin-top:26px}
+.ah .lg{cursor:pointer}
+</style>
+</head>
+<body>
+<div id="capa" role="dialog" aria-label="Capa do app">
+  <img src="data:image/webp;base64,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" alt="SA Hidro Engenharia Ambiental">
+  <div class="cp-t">Relatório diário</div>
+  <div class="cp-d" id="cp-d"></div>
+  <div class="cp-b">
+    <button data-ir="industria">Relatório da indústria<small>Produção por pedido e equipamento</small></button>
+    <button data-ir="obras" class="ob2">Relatório da obra<small>Frentes de serviço, equipe e ocorrências</small></button>
+    <button data-ir="acomp" class="ac2">Acompanhamento<small>Andamento de cada equipamento e obra</small></button>
+  </div>
+  <div class="cp-r">Hidro Engenharia Ambiental · Maracanaú/CE</div>
+</div>
+
+<style>
+.ah{position:sticky;top:0;z-index:10;background:#1F4E78;color:#fff;padding:12px 14px 0}
+.ah1{display:flex;gap:10px;align-items:center}.ah1 img{border-radius:8px;background:#fff}
+.ah h1{font-size:20px;color:#fff}.ah .atu{font-size:13px;opacity:.9}
+.abas{display:flex;margin-top:10px;max-width:1240px}
+.abas button{flex:1;border:0;background:transparent;color:#cfe0f2;font-size:14px;padding:10px 4px;border-radius:0;border-bottom:3px solid transparent;min-height:44px}
+.abas button[aria-selected=true]{color:#fff;border-bottom-color:#7fe3b0}
+#semRede{display:none;background:#fde2e1;color:#8a1c14;font-size:13px;padding:8px 14px;text-align:center}
+#pedeChave{display:none;position:fixed;inset:0;z-index:30;background:#1F4E78;color:#fff;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:8px}
+#pedeChave h2{color:#fff}#pedeChave img{border-radius:14px;background:#fff}
+#pedeChave input{font-size:18px;max-width:320px;margin:8px 0}
+#pedeChave button{font-size:17px;padding:10px 28px;border:0;background:#7fe3b0;color:#0d2a5c}
+.top{display:grid;gap:12px;padding:4px 0 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.top p{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+</style>
+<header class="ah">
+  <div class="ah1"><img class="lg" src="icon-192.png" alt="Voltar para a capa" title="Voltar para a capa" width="34" height="34"><div><h1>Relatório diário – Hidro</h1><div class="atu" id="atu">Indústria e obras</div></div></div>
+  <nav class="abas" role="tablist" aria-label="Tipo de relatório">
+    <button role="tab" id="t-industria" aria-selected="true" data-tab="industria">Indústria</button>
+    <button role="tab" id="t-obras" aria-selected="false" data-tab="obras">Obras</button>
+    <button role="tab" id="t-acomp" aria-selected="false" data-tab="acomp">Acompanhamento</button>
+  </nav>
+</header>
+<div id="semRede">Sem conexão. O relatório pode ser copiado e enviado pelo WhatsApp normalmente.</div>
+<div id="pedeChave"><img src="icon-192.png" alt="" width="72" height="72"><h2>Relatório diário – Hidro</h2><div>Digite a chave de acesso (a mesma do Painel Hidro):</div><input id="campoChave" autocomplete="off" aria-label="Chave de acesso"><button id="okChave">Entrar</button></div>
+<div class="main">
+<style>
+.wrap{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.out{position:sticky;top:120px;align-self:start}}
+.add{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end;background:var(--card);border-radius:10px;border-left:6px solid #25b373;padding:12px;margin-bottom:12px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
+.add>button{background:var(--acc);color:#fff;border:0}
+.pk{position:relative}
+.res{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:2px solid var(--acc);box-shadow:0 6px 18px rgba(13,42,92,.18);border-radius:10px;margin-top:4px;max-height:320px;overflow:auto;min-width:260px}
+.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:10px 12px;font-weight:normal}
+.res button b{color:var(--acc)}.res button small{display:block;color:var(--mut);font-size:12px}
+.item,.ext{background:var(--card);border-radius:10px;border-left:6px solid var(--acc);padding:12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
+.ih{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between}
+.ih h2 span{color:var(--mut);font-weight:400;font-size:15px}
+.pct{font-size:26px;font-weight:bold;color:var(--acc)}
+.bar{height:12px;background:#dfe6ef;border-radius:8px;margin:8px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:8px}
+.et{display:grid;gap:6px;margin:10px 0}
+.e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+@media(max-width:520px){.e{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:40px;padding:6px 10px;font-size:13px;background:#fff;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--and);border-color:var(--and);color:#fff}
+.seg button.h[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg button.p[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.q.hd{color:var(--mut);font-size:12px;border:0}
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{min-height:36px;font-size:13px;padding:4px 10px;background:#fff;color:var(--mut)}
+.chips button[aria-pressed=true]{background:#b2410f;border-color:#b2410f;color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{font-size:14px;background:#fff;color:var(--mut)}
+.empty{color:var(--mut);background:#fff;border:1px dashed #c9d3e0;border-radius:10px;padding:18px;text-align:center}
+.done{color:var(--ok);font-weight:bold}
+.ex{font-size:13px;color:var(--mut);margin:0 0 10px}
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.out{background:var(--card);border-radius:10px;border-left:6px solid #25d366;padding:12px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
+.out pre{white-space:pre-wrap;word-break:break-word;font:14px/1.5 Arial,sans-serif;background:#f6f8fb;border-radius:8px;padding:10px;margin:10px 0;max-height:60vh;overflow:auto}
+.ob{display:flex;flex-wrap:wrap;gap:8px}
+.ob .wa{flex:1 1 100%;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;background:#25d366;color:#0b2414;font-weight:600;text-decoration:none;font-size:17px}
+.ob button{flex:1}
+.msg{font-size:13px;color:var(--ok);min-height:20px;margin-top:6px}
+.msg.w{color:var(--warn)}
+.rules{color:var(--mut);font-size:14px;margin-top:14px;padding-left:18px}
+.rules li{margin:4px 0}
+</style>
+
+  <section id="p-industria" role="tabpanel" aria-labelledby="t-industria">
+    <header class="top">
+      <div>
+        <h1>Relatório diário da indústria</h1>
+        <p>Um bloco por equipamento. Marque o que foi feito hoje e o que já estava pronto: o % sai sozinho. No fim, toque em Enviar.</p>
+      </div>
+      <div class="row">
+        <div><label for="i-dia">Data</label><input type="date" id="i-dia"></div>
+        <div><label for="i-lider">Responsável pelo relatório</label><input id="i-lider" placeholder="Nome do líder" autocomplete="name"></div>
+        <div><label for="i-efetivo">Colaboradores na produção hoje</label><input id="i-efetivo" type="number" min="0" inputmode="numeric" placeholder="Ex.: 9"></div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div>
+        <form class="add" id="i-add">
+          <div class="pk"><label for="i-np">Pedido / OS</label><input id="i-np" placeholder="Número ou cliente" autocomplete="off" required aria-controls="i-res"><div class="res" id="i-res" hidden></div></div>
+          <div><label for="i-it">Item do pedido</label><select id="i-it"><option value="">Escolha o pedido primeiro</option></select></div>
+          <div><label for="i-nt">Tipo de equipamento</label><select id="i-nt"></select></div>
+          <div><label for="i-ni">Identificação (opcional)</label><input id="i-ni" placeholder="Ex.: UASB B, Tanque 2"></div>
+          <div><label for="i-nc">Cliente / obra (opcional)</label><input id="i-nc" placeholder="Ex.: Tenda Messejana"></div>
+          <button type="submit">Adicionar equipamento</button>
+        </form>
+        <div id="i-itens"></div>
+        <div class="ext">
+          <h2>Blocos</h2>
+          <div class="bl" id="i-blocos"></div>
+          <div class="two"><div><label for="i-beq">Equipe dos blocos</label><input id="i-beq" placeholder="Nomes"></div><div><label for="i-bobs">Observação</label><input id="i-bobs" placeholder="Ex.: entrega de 6.500 H6"></div></div>
+        </div>
+        <div class="ext">
+          <h2>Manutenção, oficina e apoio</h2>
+          <div class="two"><div><label for="i-mtx">O que foi feito</label><textarea id="i-mtx" rows="3" placeholder="Ex.: conserto da rebitadeira; quadro elétrico da Lupo 80%"></textarea></div><div><label for="i-meq">Quem fez</label><input id="i-meq" placeholder="Nomes"></div></div>
+        </div>
+      </div>
+      <aside class="out" aria-label="Texto do relatório da indústria">
+        <h2>Relatório pronto</h2>
+        <pre id="i-txt"></pre>
+        <div class="ob"><a class="wa" id="i-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar no WhatsApp</a><button id="i-cp">Copiar</button><button id="i-novo">Começar novo dia</button></div>
+        <div class="msg" id="i-msg" role="status"></div>
+        <ul class="rules">
+          <li>Não sabe o número do pedido? Digite o nome do cliente e escolha na lista.</li>
+          <li>Um bloco por equipamento: pedido + item do pedido.</li>
+          <li>Só marque 100% quando estiver pronto para carregar.</li>
+          <li>Parou ou faltou material? Marque a ocorrência.</li>
+          <li>Ao enviar, o relatório também fica guardado para o acompanhamento.</li>
+          <li>"Começar novo dia" guarda o que ficou pronto hoje e limpa o dia.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="p-obras" role="tabpanel" aria-labelledby="t-obras" hidden>
+    <header class="top">
+      <div>
+        <h1>Relatório diário de obra</h1>
+        <p>Um relatório por obra. Cada frente de serviço tem as suas etapas: marque o que andou hoje, o % sai sozinho. Conte o que atrapalhou e o que precisa para amanhã.</p>
+      </div>
+      <div class="row">
+        <div><label for="o-dia">Data</label><input type="date" id="o-dia"></div>
+        <div><label for="o-obra">Obra</label><select id="o-obra"></select></div>
+        <div id="o-outra-w" hidden><label for="o-outra">Nome da obra</label><input id="o-outra" placeholder="Nome da obra"></div>
+        <div><label for="o-lider">Líder</label><input id="o-lider" placeholder="Nome do líder" autocomplete="name"></div>
+      </div>
+      <div class="row">
+        <div><label for="o-equipe">Equipe na obra hoje</label><input id="o-equipe" placeholder="Ex.: Júnior, Édernilson, Regis, Jonathan"></div>
+        <div><label for="o-hora">Horário</label><input id="o-hora" placeholder="Ex.: 7h às 17h"></div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div>
+        <form class="add" id="o-add">
+          <div><label for="o-nt">Frente de serviço</label><select id="o-nt"></select></div>
+          <div><label for="o-ni">Identificação (opcional)</label><input id="o-ni" placeholder="Ex.: Residencial – tanques 4 a 6, Lance 3"></div>
+          <button type="submit">Adicionar frente</button>
+        </form>
+        <div id="o-itens"></div>
+        <div class="ext">
+          <h2>Ocorrências do dia</h2>
+          <div class="chips" id="o-oc"></div>
+          <div class="two"><div><label for="o-ocx">Explique</label><input id="o-ocx" placeholder="O quê, quanto tempo parado, quem foi avisado"></div></div>
+        </div>
+        <div class="ext">
+          <h2>Amanhã</h2>
+          <div class="two">
+            <div><label for="o-prev">Previsão para amanhã</label><textarea id="o-prev" rows="2" placeholder="Ex.: finalizar os 3 tanques e iniciar os últimos 3"></textarea></div>
+            <div><label for="o-mat">Material ou equipamento necessário</label><textarea id="o-mat" rows="2" placeholder="Ex.: 2 rolos de manta 450, resina, discos de lixa"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <aside class="out" aria-label="Texto do relatório de obra">
+        <h2>Relatório pronto</h2>
+        <pre id="o-txt"></pre>
+        <div class="ob"><a class="wa" id="o-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar no WhatsApp</a><button id="o-cp">Copiar</button><button id="o-novo">Começar novo dia</button></div>
+        <div class="msg" id="o-msg" role="status"></div>
+        <ul class="rules">
+          <li>Mande também as fotos no grupo, logo depois do texto.</li>
+          <li>Pedido de material até o fim do expediente, para não faltar amanhã.</li>
+          <li>Ao enviar, o relatório fica guardado para o acompanhamento.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+<style>
+.ac{display:grid;gap:18px}
+.ac .card{background:var(--card);border-radius:10px;border-left:6px solid var(--acc);padding:12px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
+.ac p.sub{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.lr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 64px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.lr small{display:block;color:var(--mut);font-size:13px}
+.lr .b{height:12px;background:#dfe6ef;border-radius:8px;overflow:hidden}
+.lr .b i{display:block;height:100%;background:var(--acc);border-radius:8px}
+.lr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lr.ok .b i{background:var(--ok)}
+.lr .late{color:var(--warn)}
+.ac .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+  <section id="p-acomp" role="tabpanel" aria-labelledby="t-acomp" hidden>
+    <header class="top">
+      <div>
+        <h1>Acompanhamento</h1>
+        <p>Tudo o que foi enviado por este app: o último % de cada equipamento da indústria e de cada frente de obra, quando começou e há quantos dias está sem relatório.</p>
+      </div>
+      <div class="ac tools"><button id="a-upd">Atualizar</button><span class="msg" id="a-msg" role="status"></span></div>
+    </header>
+    <div class="ac">
+      <div class="card"><h2>Indústria – por equipamento</h2><p class="sub">Laranja: sem relatório há mais de 3 dias.</p><div id="a-ind"></div></div>
+      <div class="card"><h2>Obras – por frente</h2><p class="sub">Laranja: sem relatório há mais de 3 dias.</p><div id="a-obr"></div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const T_IND = {
+  'UASB': [['Preparação da chapa e do molde',5],['Costado',12],['Fundo',8],['Fechamento e emenda parede x fundo',10],['Defletor',10],['Separador de fases (cone)',12],['Calha de coleta e tubos de distribuição',12],['Semitampo / tampa e pescoço',8],['Boca de visita e lavador de gases',5],['Furação e tubulações (entrada, saída, descarte)',8],['Acabamento, isoftálica e pintura',10]],
+  'FSA / flotador': [['Preparação da chapa e do molde',5],['Costado',12],['Fundo e fundo falso',12],['Fechamento e emendas',12],['Divisórias e peças internas',14],['Sistema de ar (tubos de distribuição, sifão)',15],['Tubulações de entrada e descarte',12],['Semitampo / tampa',8],['Acabamento e pintura',10]],
+  'TDQ': [['Preparação da chapa',5],['Costado',15],['Fundo',10],['Fechamento e emenda parede x fundo',15],['Chicanas',20],['Furação e tubos de entrada e saída',12],['Tampa',10],['Acabamento, isoftálica e pintura',13]],
+  'Decantador / floco decantador': [['Preparação da chapa',5],['Costado',15],['Fundo / cone',15],['Fechamento e emendas',12],['Beiral e suportes',10],['Tubos de entrada e de coleta',15],['Peças internas (defletor, calha)',13],['Acabamento e pintura',15]],
+  'Biodigestor': [['Preparação da chapa',5],['Costado e fundo',15],['Emenda parede x fundo',12],['Coluna interna',12],['Câmara de mídias e mídias',15],['Nervuramento',10],['Tubulações e peneira',11],['Tampa e emenda tampa x parede',10],['Lixamento final e pintura',10]],
+  'Filtro': [['Preparação da chapa',5],['Costado',15],['Fundo e beiral',12],['Emenda vertical e fechamento',12],['Coluna central e ramificações',15],['Tubos de lavagem e retrolavagem',15],['Entrada, saída e flanges',11],['Acabamento e pintura',15]],
+  'Reservatório / tanque': [['Preparação da chapa',5],['Costados',20],['Fundos',15],['Tampas',12],['Fechamento e emendas',18],['Bocas de visita',8],['Tubulações (entrada, saída, dreno)',10],['Lixamento final e pintura',12]],
+  'Caixa divisora': [['Costado',20],['Fundo',15],['Divisórias',20],['Semitampos e pescoços',20],['Saídas de distribuição',15],['Acabamento e pintura',10]],
+  'Compacta': [['Chapas e costado',15],['Fundo / fundo falso',12],['Divisórias',15],['Peças internas',15],['Emendas e laminação',15],['Tubulações',13],['Acabamento e pintura',15]],
+  'Lavador de gases': [['Molde e fabricação',30],['Tubo e reforço',25],['Fundo e beirais',20],['Tampa e conexões',15],['Isoftálica e pintura',10]],
+  'Capela': [['Moldes',20],['Corpo e tampa',25],['Acabamento e cantoneiras',20],['Suporte do exaustor',10],['Calhas e isolamento',15],['Gel e pintura final',10]],
+  'Leito de secagem': [['Costado',25],['Fundo',20],['Beiral',15],['Lixamento',15],['Pintura',15],['Furação do fundo',10]],
+  'Tanque do aerador': [['Paredes',30],['Fundo',15],['Suportes e encaixes',20],['Tubos de entrada, saída e dreno',20],['Base e pintura',15]],
+  'Caixas (MB, caixas de ar)': {q:[['Fabricadas',50],['Aberturas e furação',20],['Massa, acabamento e pintura',30]]},
+  'Placas / caixas modulares': {q:[['Fabricadas',60],['Lixadas',20],['Furadas',20]]},
+  'Tampas / bocas de visita': {q:[['Fabricadas',50],['Desmolde e rebarba',15],['Lixamento',15],['Pintura',20]]},
+  'Tubos / flanges': {q:[['Cortados',20],['Laminados / reforçados',50],['Acabados',30]]},
+  'Tambores de dosagem': {q:[['Fabricados',40],['Tampas e dobradiças',20],['Tubos de aeração',20],['Pintados',20]]},
+  'Outro equipamento': [['Preparação da chapa e do molde',10],['Fabricação das peças',30],['Montagem e laminação',30],['Tubulações e furação',15],['Acabamento e pintura',15]]
+};
+const T_OBRA = {
+  'Tanques de fibra montados na obra': [['Descarga e movimentação do material',5],['Preparação do local e do piso',10],['Laminação do fundo',15],['Montagem / içamento das placas',15],['Laminação vertical interna e emendas',15],['Tampas e bocas de visita',12],['Tubulações',10],['Acabamento e pintura',13],['Teste e entrega',5]],
+  'Montagem de ETE': [['Escavação e base',10],['Posicionamento dos tanques',10],['Tubulações hidráulicas e barriletes',20],['Alvenaria e caixas (areia, elevatória, PV)',15],['Elétrica (eletrodutos, cabos, quadro)',15],['Equipamentos (bombas, sopradores, dosadoras)',15],['Testes e comissionamento',10],['Acabamento e pintura',5]],
+  'Estrutura de concreto (lance / peça)': [['Forma e alinhamento',25],['Armação',20],['Travamento e escoramento',20],['Concretagem',25],['Desforma e limpeza',10]],
+  'Laminação / revestimento de reservatório': [['Preparação e limpeza',10],['Laminação do piso',30],['Placas modulares (laminação e lixamento)',20],['Montagem e fixação das placas',20],['Emassamento e acabamento',15],['Teste',5]],
+  'Elétrica': [['Levantamento e material',10],['Eletrodutos e caixas de passagem',25],['Passagem de cabos',25],['Quadro de comando',25],['Alimentação e testes',15]],
+  'Outra frente': [['Preparação',15],['Execução',55],['Acabamento',20],['Teste e entrega',10]]
+};
+const T_OBRA_Q = {'Manutenção / visita técnica': true};
+const OBRAS = ['Dois A','MRV Bichucher','BS Ville','Lupo','Colmeia Like','Reserva das Garças 2','Tenda Messejana','MRV Reserva Lagoa','MRV Vila do Porto','MRV La Serena','MRV Ville de Lisboa','MRV Forte Alencar','Tenda Laguna Ville','Portela','SKY','Outra obra'];
+const OBRA_PED = {'Dois A':'Pedido 538','MRV Bichucher':'OS 187','BS Ville':'Pedidos 537, 565, 578','Lupo':'OS 201','Colmeia Like':'Pedido 517','Reserva das Garças 2':'Pedido 417','Tenda Messejana':'Pedido 401','MRV La Serena':'OS 200','MRV Ville de Lisboa':'OS 205','MRV Forte Alencar':'Pedido 556','Tenda Laguna Ville':'Pedido 579','Portela':'Pedido 441'};
+const OC_IND = ['Faltou material','Máquina / ferramenta com defeito','Falta de energia','Retrabalho','Aguardando cliente / projeto','Equipe desviada para outra frente'];
+const OC_OBRA = ['Faltou material','Falta de EPI exigido','Chuva','Falta de energia','Equipe barrada / sem integração','Aguardando cliente ou outra equipe','Espaço / acesso limitado','Equipamento com defeito'];
+const BLOCOS = ['H6','B14','Meio-bloco','Ret 6','Meio-fio'];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const br = (s) => s ? s.split('-').reverse().join('/') : '';
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const KI = 'hidro-relatorio-industria-v1', KO = 'hidro-relatorio-obra-v1';
+const novoAparelho = !store.get(KI);
+const I = Object.assign({dia: hoje(), lider: '', efetivo: '', itens: [], blocos: {}, beq: '', bobs: '', mtx: '', meq: ''}, store.get(KI) || {});
+const O = Object.assign({dia: hoje(), obra: OBRAS[0], outra: '', lider: '', equipe: '', hora: '', itens: [], oc: [], ocx: '', prev: '', mat: ''}, store.get(KO) || {});
+const saveI = () => store.set(KI, I), saveO = () => store.set(KO, O);
+const defOf = (T, t) => T[t] || T[Object.keys(T).pop()];
+function pctOf(T, it) {
+  if (T === T_OBRA && T_OBRA_Q[it.tipo]) return it.resolvido ? 100 : 0;
+  const d = defOf(T, it.tipo);
+  if (d.q) {
+    const tot = Number(it.total) || 0; if (!tot) return 0;
+    return Math.min(100, Math.round(d.q.reduce((s, [n, w], i) => s + w * Math.min(1, ((Number(it.ant?.[i]) || 0) + (Number(it.hj?.[i]) || 0)) / tot), 0)));
+  }
+  return Math.round(d.reduce((s, [n, w], i) => { const e = it.et?.[i]; return s + (e === 'pronta' || e === 'hoje' ? w : e === 'and' ? w / 2 : 0); }, 0));
+}
+function stepsHtml(T, it) {
+  if (T === T_OBRA && T_OBRA_Q[it.tipo]) return `<div class="two"><div><label>O que foi feito / encontrado</label><textarea rows="2" data-id="${it.id}" data-f="desc">${esc(it.desc)}</textarea></div></div>
+    <div class="chips"><button type="button" data-id="${it.id}" data-tog="resolvido" aria-pressed="${!!it.resolvido}">Problema resolvido</button></div>`;
+  const d = defOf(T, it.tipo);
+  if (d.q) return `<div class="q hd"><span>Etapa</span><span>Antes de hoje</span><span>Hoje</span></div>
+    ${d.q.map(([n], i) => `<div class="q"><span>${esc(n)}</span><input aria-label="${esc(n)} antes de hoje" type="number" min="0" inputmode="numeric" data-id="${it.id}" data-f="ant" data-i="${i}" value="${esc(it.ant?.[i] ?? '')}"><input aria-label="${esc(n)} hoje" type="number" min="0" inputmode="numeric" data-id="${it.id}" data-f="hj" data-i="${i}" value="${esc(it.hj?.[i] ?? '')}"></div>`).join('')}
+    <div class="two"><div><label>Total do pedido (unidades)</label><input type="number" min="0" inputmode="numeric" data-id="${it.id}" data-f="total" value="${esc(it.total)}"></div></div>`;
+  return `<div class="et">${d.map(([n], i) => { const e = it.et?.[i] || ''; return `<div class="e"><span>${esc(n)}</span><div class="seg" role="group" aria-label="${esc(n)}">
+    <button type="button" data-id="${it.id}" data-et="${i}" data-v="and" aria-pressed="${e==='and'}">Em andamento</button>
+    <button type="button" class="h" data-id="${it.id}" data-et="${i}" data-v="hoje" aria-pressed="${e==='hoje'}">Terminou hoje</button>
+    <button type="button" class="p" data-id="${it.id}" data-et="${i}" data-v="pronta" aria-pressed="${e==='pronta'}">Já pronta</button></div></div>`; }).join('')}</div>`;
+}
+function feitoLines(T, it) {
+  const out = [];
+  if (T === T_OBRA && T_OBRA_Q[it.tipo]) { if (it.desc) out.push(`• ${it.desc}`); out.push(it.resolvido ? '• Problema resolvido' : '• Pendente'); return out; }
+  const d = defOf(T, it.tipo);
+  if (d.q) { const tot = Number(it.total) || 0; d.q.forEach(([n], i) => { const h = Number(it.hj?.[i]) || 0, a = (Number(it.ant?.[i]) || 0) + h; if (h) out.push(`• ${n}: ${h} hoje (${a}${tot ? ' de ' + tot : ''} no total)`); }); }
+  else d.forEach(([n], i) => { const e = it.et?.[i]; if (e === 'hoje') out.push(`• ${n} – terminado`); if (e === 'and') out.push(`• ${n} – em andamento`); });
+  if (it.extra) out.push(`• ${it.extra}`);
+  return out;
+}
+const prontas = (T, it) => { const d = defOf(T, it.tipo); return d.q || T_OBRA_Q[it.tipo] ? null : [d.filter((_, i) => ['pronta','hoje'].includes(it.et?.[i])).length, d.length]; };
+
+// ---------- lista de itens (indústria e obras usam o mesmo desenho) ----------
+function makeList(cfg) {
+  const {S, T, box, save, ocs, titulo, empty} = cfg;
+  const find = (id) => S.itens.find((x) => String(x.id) === String(id));
+  function render() {
+    if (!S.itens.length) { box.innerHTML = `<div class="empty">${esc(empty)}</div>`; return; }
+    box.innerHTML = S.itens.map((it) => { const p = pctOf(T, it); return `<article class="item">
+      <div class="ih"><h2>${esc(titulo(it))} <span>${esc(it.ident ? it.tipo : '')}${it.cliente ? ' · ' + esc(it.cliente) : ''}</span></h2><span class="pct">${p}%</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      ${p >= 100 ? `<div class="done">${T === T_IND ? 'Pronto para carregar' : 'Concluído'}</div>` : ''}
+      ${stepsHtml(T, it)}
+      <div class="two">
+        ${T === T_IND ? `<div><label>Equipe neste equipamento</label><input data-id="${it.id}" data-f="equipe" value="${esc(it.equipe)}" placeholder="Ex.: Diulio, Rogério"></div>` : ''}
+        <div><label>Outras atividades de hoje</label><input data-id="${it.id}" data-f="extra" value="${esc(it.extra)}" placeholder="Algo que não está nas etapas"></div>
+      </div>
+      ${ocs ? `<label style="margin-top:10px">Ocorrência</label><div class="chips">${ocs.map((o) => `<button type="button" data-id="${it.id}" data-oc="${esc(o)}" aria-pressed="${(it.oc||[]).includes(o)}">${esc(o)}</button>`).join('')}</div>
+      <div class="two"><div><input data-id="${it.id}" data-f="obs" value="${esc(it.obs)}" placeholder="Explique a ocorrência (o quê, quanto tempo parado)" aria-label="Detalhe da ocorrência"></div></div>` : ''}
+      <div class="acts"><button type="button" data-del="${it.id}">${p >= 100 ? 'Tirar da lista (concluído)' : 'Remover'}</button></div>
+    </article>`; }).join('');
+  }
+  box.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const it = find(b.dataset.id || b.dataset.del); if (!it) return;
+    if (b.dataset.del) S.itens = S.itens.filter((x) => x !== it);
+    else if (b.dataset.et !== undefined) { it.et = it.et || {}; it.et[b.dataset.et] = it.et[b.dataset.et] === b.dataset.v ? '' : b.dataset.v; }
+    else if (b.dataset.oc) { it.oc = it.oc || []; it.oc = it.oc.includes(b.dataset.oc) ? it.oc.filter((o) => o !== b.dataset.oc) : [...it.oc, b.dataset.oc]; }
+    else if (b.dataset.tog) it[b.dataset.tog] = !it[b.dataset.tog];
+    save(); render(); cfg.out();
+  });
+  box.addEventListener('input', (ev) => {
+    const el = ev.target, it = find(el.dataset.id); if (!it || !el.dataset.f) return;
+    if (el.dataset.i !== undefined) { it[el.dataset.f] = it[el.dataset.f] || {}; it[el.dataset.f][el.dataset.i] = el.value; } else it[el.dataset.f] = el.value;
+    save(); cfg.out();
+    const art = el.closest('.item'), p = pctOf(T, it);
+    art.querySelector('.pct').textContent = p + '%'; art.querySelector('.bar i').style.width = p + '%';
+  });
+  return {render};
+}
+function nextDay(T, itens) {
+  return itens.filter((it) => pctOf(T, it) < 100).map((it) => {
+    const et = {}; Object.entries(it.et || {}).forEach(([k, v]) => { et[k] = v === 'hoje' ? 'pronta' : v; });
+    const ant = {}; defOf(T, it.tipo).q?.forEach((_, i) => { ant[i] = String((Number(it.ant?.[i]) || 0) + (Number(it.hj?.[i]) || 0)); });
+    return Object.assign({}, it, {et, ant, hj: {}, oc: [], obs: '', extra: '', desc: '', resolvido: false});
+  });
+}
+function confirmBtn(btn, label, fn) {
+  let armed = false;
+  btn.addEventListener('click', () => {
+    if (!armed) { armed = true; btn.textContent = 'Toque de novo para confirmar'; setTimeout(() => { armed = false; btn.textContent = label; }, 4000); return; }
+    armed = false; btn.textContent = label; fn();
+  });
+}
+async function copy(txt, msg) {
+  try { await navigator.clipboard.writeText(txt.textContent); msg.textContent = 'Copiado. Cole no grupo do WhatsApp.'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(txt); const s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = 'Texto selecionado: use Copiar do celular.'; }
+}
+
+// ---------- onde os relatórios ficam guardados ----------
+// Dentro do Claude: banco de dados do próprio app. Instalado no celular (como o Painel Hidro): Google Apps Script do Painel.
+const API = 'https:\/\/script.google.com/macros/s/AKfycby0K-RhZd6kfLEd0ZrTj37ZvkZcQkWzrRE0MdhdxXdVkLKaTHDdXe5mlJlXPrxs6QHB1g/exec';
+const GAS = (typeof google !== 'undefined' && google.script && google.script.run) ? google.script.run : null;  // aberto pelo link do Apps Script do Painel
+const IN_CLAUDE = !GAS && (!!window.claude || /claude/.test(location.hostname));
+const gas = (fn, ...a) => new Promise((ok, err) => GAS.withSuccessHandler(ok).withFailureHandler(err)[fn](...a));
+let CHAVE = (typeof window.CHAVE_SERVIDOR === 'string' && window.CHAVE_SERVIDOR.length > 5) ? window.CHAVE_SERVIDOR : '';
+if (!CHAVE) try { const m = /[?&]k=([^&#]+)/.exec(location.search); if (m) { localStorage.setItem('chaveRelatorio', decodeURIComponent(m[1])); history.replaceState(null, '', location.pathname + location.hash); } CHAVE = localStorage.getItem('chaveRelatorio') || ''; } catch (e) {}
+if (!IN_CLAUDE && !GAS && !CHAVE) {
+  $('pedeChave').style.display = 'flex';
+  $('okChave').addEventListener('click', () => { const v = $('campoChave').value.trim(); if (v) { try { localStorage.setItem('chaveRelatorio', v); } catch (e) {} CHAVE = v; $('pedeChave').style.display = 'none'; } });
+}
+let dbP = null;
+const getDb = () => dbP || (dbP = (async () => { try { return window.claude ? await window.claude.use('db') : null; } catch (e) { return null; } })());
+const slug = (s) => String(s || 'x').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'x';
+async function guardar(doc, msg) {
+  msg.classList.remove('w'); msg.textContent = 'Guardando o relatório…';
+  const id = `${doc.tipo}-${doc.data}-${slug(doc.local)}-${slug(doc.lider)}`;
+  const full = Object.assign({}, doc, {id, enviadoEm: new Date().toISOString()});
+  if (GAS) {
+    try { await gas('salvaRelatorioApp', CHAVE, full); msg.textContent = 'Relatório guardado. Agora é só escolher o grupo no WhatsApp.'; }
+    catch (e) { msg.classList.add('w'); msg.textContent = 'Enviado só pelo WhatsApp: não foi possível guardar (' + (e && e.message ? e.message : 'sem conexão') + ').'; }
+    return;
+  }
+  if (!IN_CLAUDE) {
+    if (!CHAVE) { msg.classList.add('w'); msg.textContent = 'Enviado só pelo WhatsApp: falta a chave de acesso para guardar.'; return; }
+    try {
+      await fetch(API, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({chave: CHAVE, relatorio: full})});
+      msg.textContent = 'Relatório guardado. Agora é só escolher o grupo no WhatsApp.';
+    } catch (e) { msg.classList.add('w'); msg.textContent = 'Sem internet: o relatório foi só para o WhatsApp.'; $('semRede').style.display = 'block'; }
+    return;
+  }
+  const db = await Promise.race([getDb(), new Promise((r) => setTimeout(() => r(null), 10000))]);
+  if (!db) { msg.classList.add('w'); msg.textContent = 'Enviado só pelo WhatsApp: não foi possível guardar agora (confira se está conectado).'; return; }
+  try { await db.doc('relatorios/' + id).set(full); msg.textContent = 'Relatório guardado. Agora é só escolher o grupo no WhatsApp.'; }
+  catch (e) { msg.classList.add('w'); msg.textContent = 'Enviado só pelo WhatsApp: não foi possível guardar (' + (e && e.message ? e.message : 'erro') + ').'; }
+}
+const resumo = (T, it, local, extra) => Object.assign({pedido: extra.pedido || '', frente: extra.frente || '', tipo: it.tipo, ident: it.ident || '', pct: pctOf(T, it), etapasProntas: prontas(T, it)?.[0] ?? null, etapasTotal: prontas(T, it)?.[1] ?? null,
+  feitoHoje: feitoLines(T, it).map((l) => l.replace(/^• /, '')), ocorrencias: [...(it.oc || []), it.obs].filter(Boolean), equipe: it.equipe || ''});
+
+// ---------- indústria ----------
+const PEDIDOS = [{"n": "537", "c": "Condominio Bs Ville", "i": ["PAREDES REFORÇADAS EM PRFV", "FUNDO EM PRFV", "TAMPA COM COLUNAS EM PRFV", "FIBRAGEM DAS COLUNAS DE CONCRETO", "MONTAGEM DE TODA CAIXA E TAMPA EM PRFV"]}, {"n": "427", "c": "Fazenda Mississippi", "i": ["FLOCO DECANTADOR VERTICAL EM PRFV", "FILTRO ASCENDENTE", "RESERVATÓRIO PARA ÁGUA TRATADA 30.000 LITROS", "RESERVATÓRIO PARA ÁGUA TRATADA 10.000 LITROS", "QUADRO ELÉTRICO DA ETA", "KIT DE DOSAGEM QUÍMICA EM PRFV", "BOMBAS CENTRÍFUGAS LAVAGEM E FILTRAÇÃO", "OSMOSE REVERSA COMPLETA"]}, {"n": "OS 201", "c": "Lupo Nordeste Ltda", "i": ["LEITO DE SECAGEM EM ALVENARIA"]}, {"n": "OS 200", "c": "Mrv La Serena", "i": ["EXECUÇÃO CIVIL EEE E MONTAGEM COMPLETA"]}, {"n": "517", "c": "Colmeia Like", "i": ["MONTAGEM DOS TANQUES"]}, {"n": "OS 187", "c": "Mrv Eee - Urbanização Bichucher", "i": ["EXECUÇÃO DE EEE COMPLETA CIVIL"]}, {"n": "441", "c": "Portela Engenharia E Construcao", "i": ["MONTAGEM DO SISTEMA"]}, {"n": "401", "c": "Tenda Messejana I Parque Lagoa", "i": ["OPERAÇÃO ETE"]}, {"n": "417", "c": "Tenda Reserva Das Garças Ii", "i": ["QUADRO DE COMANDO ELÉTRICO ETE", "BOMBA DOSADORA DIAFRAGMA VZ MOD.V10 L/H AMT 10 MCA MONOF 220V", "TUBOS E CONEXÕES RPVC", "TAMPA, ELEVATÓRIA E CAIXA DE LODO", "OPERAÇÃO E MANUTENÇÃO ETE"]}, {"n": "556", "c": "Mrv Forte Alencar", "i": ["UASB REATOR ANAERÓBIO DE FLUXO ASCENDENTE EM PRFV", "FSA FILTRO SUBMERSO AERADO EM PRFV", "DEC DECANTADOR CONICO EM PRFV", "TDQ TANQUE DE MISTURA QUIMICA EM PRFV", "SOPRADOR RADIAL 6820066 ASTEN", "QUADRO ELETRICO ETE", "BOMBA SUBMERSIVEL 1 CV", "BOMBA DOSADORA EX1 0507 AV-PP-LABIAL-VITON-220", "MONTAGEM DE ETE", "CIVIL COMPLETA DA ETE", "TRV TANQUE DE CONTROLE DE VAZÃO EM PRFV", "BOMBA CENTRIFUGA 1 CV"]}, {"n": "565", "c": "Condominio Bs Ville", "i": ["CP04 RESERVATÓRIO MODULAR PARA ÁGUA EM PRFV"]}, {"n": "578", "c": "Condominio Bs Ville", "i": ["AERADOR DE BANDEJA EM PRFV", "KPDS COMPLETO EM PRFV", "BOMBA DOSADORA PERISTATICA", "QUADRO DE COMANDO DA ETA", "FILTRO DE AREIA EM PRFV", "BOMBAS CENTRIFUGAS FILTRAÇÃO DE 4CV", "MONTAGEM DOS SISTEMA"]}, {"n": "579", "c": "Tenda Laguna Ville", "i": ["REATOR ANAERÓBIO DE FLUXO ASCENDENTE UASB", "FILTRO SUBMERSO AERADO FSA", "TANQUE DE CONTATO E DESINFECÇÃO QUÍMICA TCD", "Nano Mídia MBBR", "QUADRO DE COMANDO ELÉTRICO ETE", "BOMBA DOSADORA DIAFRAGMA VZ MOD.V10 L/H AMT 10 MCA MONOF 220V", "TUBOS E CONEXOES RPVC", "FD, COMPRA DIRETA", "OPERAÇÃO E MANUTENÇÃO ETE", "ESCADA E GUARDA COPO PULTRUDADA", "OBRA CIVIL DA ETE"]}, {"n": "583", "c": "Residencial Lagoa Iii", "i": ["REATOR ANAERÓBIO DE FLUXO ASCENDENTE UASB", "FILTRO SUBMERSO AERADO FSA", "TANQUE DE CONTATO E DESINFECÇÃO QUÍMICA TCD", "CONJUNTO ESCADA E GUARDA CORPO E PASSARELA DOS TENQUES 01 E 02"]}, {"n": "538", "c": "Dois A Tibau Do Sul", "i": ["RESERVATÓRIO PARA ÁGUA BRUTA 20M³ EM PRFV", "RESERVATÓRIO PARA ÁGUA BRUTA 15M³ EM PRFV", "RESERVATÓRIO MODULAR PARA ÁGUA BRUTA 79M³ EM PRFV"]}, {"n": "588", "c": "Edificio Acapulco", "i": ["CAIXA DE AR MODELO MB CINZA"]}, {"n": "593", "c": "Samuel Menezes", "i": ["CAIXA DAGUA 5 MIL LITROS PADRÃO"]}, {"n": "596", "c": "Sisar Sobral", "i": ["RESERVATÓRIO PARA ÁGUA BRUTA 10MIL LITROS"]}, {"n": "597", "c": "Ideias Contrucoes", "i": ["BIODIGESTOR 2MIL LITROS EM PRFV"]}, {"n": "598", "c": "Zopone Engenharia E Comercio Ltda", "i": ["BIODIGESTOR 600 LT EM PRFV", "LEITO DE SACAGEM EM PRFV"]}, {"n": "603", "c": "Cavalo Marinho Combustiveis Ceara", "i": ["BIODIGESTOR 700 LT EM PRFV", "LEITO DE SECAGEM EM PRFV"]}, {"n": "600", "c": "Bezerra & Oliveira", "i": ["BLOCO ESTRUTURAL 14X19X39", "MEIO BLOCO ESTRUTURAL 14X19X39"]}, {"n": "604", "c": "Condominio Giardino Di Padova", "i": ["CAIXA PROTETORA PARA AR CONDICIONADO MA"]}, {"n": "OS 205", "c": "Mrv Ville De Lisboa", "i": ["EEE EM ALVENARIA COMPLETA"]}];  // pedidos em produção (aba Produção. da planilha Pedido e produção, 11/12/2026)
+
+const norm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const TIPO_POR_ITEM = [[/uasb|anaerobio/, 'UASB'], [/fsa|filtro submerso/, 'FSA / flotador'], [/tcd|tdq|contato e desinf|mistura quim/, 'TDQ'], [/decantador|floco/, 'Decantador / floco decantador'], [/biodigestor/, 'Biodigestor'], [/filtro/, 'Filtro'], [/leito/, 'Leito de secagem'], [/aerador/, 'Tanque do aerador'], [/lavador/, 'Lavador de gases'], [/capela/, 'Capela'], [/divisor/, 'Caixa divisora'], [/compacta/, 'Compacta'], [/kpds|tambor/, 'Tambores de dosagem'], [/caixa de ar|caixa protetora/, 'Caixas (MB, caixas de ar)'], [/modular|placa/, 'Placas / caixas modulares'], [/reservat|caixa d.?agua|tanque/, 'Reservatório / tanque'], [/tampa/, 'Tampas / bocas de visita'], [/tubo|conex|flange/, 'Tubos / flanges']];
+const tipoDoItem = (d) => { const n = norm(d); const m = TIPO_POR_ITEM.find(([r]) => r.test(n)); return m ? m[1] : 'Outro equipamento'; };
+const pedLabel = (p) => /^os /i.test(p) ? p.toUpperCase() : 'PEDIDO ' + p;
+let pedSel = null;
+function mostraPedidos() {
+  const q = norm($('i-np').value.trim()), box = $('i-res');
+  const r = PEDIDOS.filter((p) => !q || norm(p.n).includes(q) || norm(p.c).includes(q) || p.i.some((x) => norm(x).includes(q)));
+  box.innerHTML = r.length ? r.map((p) => `<button type="button" data-n="${esc(p.n)}"><b>${esc(pedLabel(p.n))}</b> · ${esc(p.c)}<small>${esc(p.i.slice(0, 3).join(' · '))}${p.i.length > 3 ? ' …' : ''}</small></button>`).join('')
+    : '<button type="button" disabled>Nenhum pedido na lista. Pode digitar o número assim mesmo.</button>';
+  box.hidden = false;
+}
+function escolhePedido(p) {
+  pedSel = p; $('i-np').value = p.n; $('i-nc').value = p.c; $('i-res').hidden = true;
+  $('i-it').innerHTML = '<option value="">Escolha o item</option>' + p.i.map((x, k) => `<option value="${k}">${esc(x)}</option>`).join('') + '<option value="outro">Outro item</option>';
+  if (p.i.length === 1) { $('i-it').value = '0'; escolheItem(); }
+}
+function escolheItem() {
+  const v = $('i-it').value; if (!pedSel || v === '' || v === 'outro') return;
+  const d = pedSel.i[Number(v)]; $('i-nt').value = tipoDoItem(d); $('i-ni').value = d.length > 60 ? d.slice(0, 60) + '…' : d;
+}
+$('i-np').addEventListener('focus', mostraPedidos);
+$('i-np').addEventListener('input', () => { pedSel = PEDIDOS.find((p) => norm(p.n) === norm($('i-np').value.trim())) || null; if (!pedSel) $('i-it').innerHTML = '<option value="">Escolha o pedido primeiro</option>'; mostraPedidos(); });
+$('i-np').addEventListener('blur', () => setTimeout(() => { $('i-res').hidden = true; }, 200));
+$('i-res').addEventListener('mousedown', (ev) => ev.preventDefault());
+$('i-res').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-n]'); if (b) escolhePedido(PEDIDOS.find((p) => p.n === b.dataset.n)); });
+$('i-it').addEventListener('change', escolheItem);
+$('i-nt').innerHTML = Object.keys(T_IND).map((t) => `<option>${esc(t)}</option>`).join('');
+$('i-blocos').innerHTML = BLOCOS.map((b, i) => `<div><label for="ib${i}">${esc(b)}</label><input id="ib${i}" data-b="${esc(b)}" type="number" min="0" inputmode="numeric" placeholder="0"></div>`).join('');
+if (!I.itens.length && novoAparelho) {
+  $('i-itens').insertAdjacentHTML('beforebegin', '<p class="ex">Os dois equipamentos abaixo são um exemplo de preenchimento: remova e coloque os seus.</p>');
+  I.itens = [{id: 1, pedido: '583', tipo: 'TDQ', ident: '', cliente: '', equipe: 'Eduardo, Rogério', et: {0:'pronta',1:'pronta',2:'pronta',3:'pronta',4:'pronta',5:'hoje',6:'hoje',7:'and'}, ant: {}, hj: {}, total: '', oc: [], obs: '', extra: ''},
+    {id: 2, pedido: '588', tipo: 'Caixas (MB, caixas de ar)', ident: 'Caixas de ar MB padrão', cliente: '', equipe: 'Everardo, Ademilson', et: {}, ant: {0:'21',1:'21',2:'12'}, hj: {0:'0',1:'0',2:'8'}, total: '21', oc: [], obs: '', extra: ''}];
+}
+function outI() {
+  const L = [`*RELATÓRIO DIÁRIO DA INDÚSTRIA – ${br(I.dia)}*`];
+  if (I.lider) L.push(`Responsável: ${I.lider}`);
+  if (I.efetivo) L.push(`Colaboradores na produção: ${I.efetivo}`);
+  I.itens.forEach((it) => {
+    const p = pctOf(T_IND, it), pr = prontas(T_IND, it), f = feitoLines(T_IND, it);
+    L.push('', `*${pedLabel(it.pedido)} – ${(it.ident || it.tipo).toUpperCase()}*${it.ident ? ` (${it.tipo})` : ''}${it.cliente ? ` – ${it.cliente}` : ''}`);
+    if (it.equipe) L.push(`Equipe: ${it.equipe}`);
+    L.push('Feito hoje:', ...(f.length ? f : ['• (nada marcado)']));
+    if (pr) L.push(`Etapas prontas: ${pr[0]} de ${pr[1]}`);
+    L.push(p >= 100 ? '*100% concluído – pronto para carregar*' : `*${p}% concluído*`);
+    if ((it.oc || []).length || it.obs) L.push(`Ocorrência: ${[...(it.oc || []), it.obs].filter(Boolean).join('; ')}`);
+  });
+  const bl = BLOCOS.filter((b) => Number(I.blocos[b]) > 0).map((b) => `${I.blocos[b]} ${b}`);
+  if (bl.length || I.bobs) { L.push('', '*BLOCOS*'); if (I.beq) L.push(`Equipe: ${I.beq}`); if (bl.length) L.push(`Produção: ${bl.join(', ')}`); if (I.bobs) L.push(I.bobs); }
+  if (I.mtx) { L.push('', '*MANUTENÇÃO / OFICINA*'); if (I.meq) L.push(`Equipe: ${I.meq}`); L.push(I.mtx); }
+  L.push('', 'Evidências nas câmeras.');
+  $('i-txt').textContent = L.join('\n');
+  $('i-wa').href = 'https:\/\/wa.me/?text=' + encodeURIComponent(L.join('\n'));
+}
+const LI = makeList({S: I, T: T_IND, box: $('i-itens'), save: saveI, ocs: OC_IND, out: outI, titulo: (it) => `${/^os /i.test(it.pedido) ? it.pedido.toUpperCase() : 'Pedido ' + it.pedido} · ${it.ident || it.tipo}`, empty: 'Nenhum equipamento ainda. Coloque o pedido e o tipo acima e toque em "Adicionar equipamento".'});
+[['i-dia','dia'],['i-lider','lider'],['i-efetivo','efetivo'],['i-beq','beq'],['i-bobs','bobs'],['i-mtx','mtx'],['i-meq','meq']].forEach(([id, k]) => { $(id).value = I[k] || ''; $(id).addEventListener('input', () => { I[k] = $(id).value; saveI(); outI(); }); });
+document.querySelectorAll('[data-b]').forEach((el) => { el.value = I.blocos[el.dataset.b] || ''; el.addEventListener('input', () => { I.blocos[el.dataset.b] = el.value; saveI(); outI(); }); });
+$('i-add').addEventListener('submit', (ev) => {
+  ev.preventDefault(); const p = $('i-np').value.trim(); if (!p) return;
+  I.itens.push({id: Date.now(), pedido: p, tipo: $('i-nt').value, ident: $('i-ni').value.trim(), cliente: $('i-nc').value.trim(), equipe: '', et: {}, ant: {}, hj: {}, total: '', oc: [], obs: '', extra: ''});
+  ['i-np','i-ni','i-nc'].forEach((id) => { $(id).value = ''; }); pedSel = null; $('i-it').innerHTML = '<option value="">Escolha o pedido primeiro</option>'; saveI(); LI.render(); outI();
+});
+$('i-cp').addEventListener('click', () => copy($('i-txt'), $('i-msg')));
+$('i-wa').addEventListener('click', () => {
+  if (!I.lider) { $('i-msg').classList.add('w'); }
+  guardar({tipo: 'industria', data: I.dia, local: 'industria', lider: I.lider || '(sem nome)', efetivo: I.efetivo || '', texto: $('i-txt').textContent,
+    itens: I.itens.map((it) => resumo(T_IND, it, 'industria', {pedido: it.pedido})), blocos: I.blocos, manutencao: I.mtx || ''}, $('i-msg'));
+});
+confirmBtn($('i-novo'), 'Começar novo dia', () => {
+  I.itens = nextDay(T_IND, I.itens); Object.assign(I, {dia: hoje(), efetivo: '', blocos: {}, bobs: '', mtx: ''});
+  ['i-dia','i-efetivo','i-bobs','i-mtx'].forEach((id) => { $(id).value = I[id.slice(2)] || ''; }); document.querySelectorAll('[data-b]').forEach((el) => { el.value = ''; });
+  saveI(); LI.render(); outI(); $('i-msg').textContent = 'Novo dia: o que terminou ontem ficou como "já pronta" e o que chegou a 100% saiu da lista.';
+});
+
+// ---------- obras ----------
+$('o-obra').innerHTML = OBRAS.map((o) => `<option value="${esc(o)}">${esc(o)}${OBRA_PED[o] ? ' – ' + esc(OBRA_PED[o]) : ''}</option>`).join('');
+$('o-nt').innerHTML = [...Object.keys(T_OBRA), ...Object.keys(T_OBRA_Q)].map((t) => `<option>${esc(t)}</option>`).join('');
+$('o-oc').innerHTML = OC_OBRA.map((o) => `<button type="button" data-ooc="${esc(o)}" aria-pressed="${O.oc.includes(o)}">${esc(o)}</button>`).join('');
+const obraNome = () => O.obra === 'Outra obra' ? (O.outra || 'Outra obra') : O.obra;
+function outO() {
+  $('o-outra-w').hidden = O.obra !== 'Outra obra';
+  const L = [`*RELATÓRIO DE OBRA – ${obraNome().toUpperCase()} – ${br(O.dia)}*`];
+  if (OBRA_PED[O.obra]) L.push(OBRA_PED[O.obra]);
+  if (O.lider) L.push(`Líder: ${O.lider}`);
+  if (O.equipe) L.push(`Equipe: ${O.equipe}`);
+  if (O.hora) L.push(`Horário: ${O.hora}`);
+  O.itens.forEach((it) => {
+    const p = pctOf(T_OBRA, it), pr = prontas(T_OBRA, it), f = feitoLines(T_OBRA, it);
+    L.push('', `*${(it.ident || it.tipo).toUpperCase()}*${it.ident ? ` (${it.tipo})` : ''}`);
+    L.push('Feito hoje:', ...(f.length ? f : ['• (nada marcado)']));
+    if (pr) L.push(`Etapas prontas: ${pr[0]} de ${pr[1]}`);
+    if (!T_OBRA_Q[it.tipo]) L.push(`*${p}% concluído*`);
+  });
+  L.push('', `*Ocorrências:* ${[...O.oc, O.ocx].filter(Boolean).join('; ') || 'nenhuma'}`);
+  if (O.prev) L.push(`*Previsão para amanhã:* ${O.prev}`);
+  if (O.mat) L.push(`*Material necessário:* ${O.mat}`);
+  L.push('', 'Fotos a seguir.');
+  $('o-txt').textContent = L.join('\n');
+  $('o-wa').href = 'https:\/\/wa.me/?text=' + encodeURIComponent(L.join('\n'));
+}
+const LO = makeList({S: O, T: T_OBRA, box: $('o-itens'), save: saveO, ocs: null, out: outO, titulo: (it) => it.ident || it.tipo, empty: 'Nenhuma frente ainda. Escolha a frente de serviço acima e toque em "Adicionar frente".'});
+[['o-dia','dia'],['o-obra','obra'],['o-outra','outra'],['o-lider','lider'],['o-equipe','equipe'],['o-hora','hora'],['o-ocx','ocx'],['o-prev','prev'],['o-mat','mat']].forEach(([id, k]) => { $(id).value = O[k] || ''; $(id).addEventListener('input', () => { O[k] = $(id).value; saveO(); outO(); }); });
+$('o-obra').addEventListener('change', () => { O.obra = $('o-obra').value; saveO(); outO(); });
+$('o-oc').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const o = b.dataset.ooc; O.oc = O.oc.includes(o) ? O.oc.filter((x) => x !== o) : [...O.oc, o]; b.setAttribute('aria-pressed', O.oc.includes(o)); saveO(); outO(); });
+$('o-add').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  O.itens.push({id: Date.now(), tipo: $('o-nt').value, ident: $('o-ni').value.trim(), et: {}, ant: {}, hj: {}, total: '', extra: '', desc: '', resolvido: false});
+  $('o-ni').value = ''; saveO(); LO.render(); outO();
+});
+$('o-cp').addEventListener('click', () => copy($('o-txt'), $('o-msg')));
+$('o-wa').addEventListener('click', () => {
+  guardar({tipo: 'obra', data: O.dia, local: obraNome(), obra: obraNome(), lider: O.lider || '(sem nome)', equipe: O.equipe || '', texto: $('o-txt').textContent,
+    itens: O.itens.map((it) => resumo(T_OBRA, it, obraNome(), {frente: it.ident || it.tipo})), ocorrencias: [...O.oc, O.ocx].filter(Boolean), previsao: O.prev || '', material: O.mat || ''}, $('o-msg'));
+});
+confirmBtn($('o-novo'), 'Começar novo dia', () => {
+  O.itens = nextDay(T_OBRA, O.itens); Object.assign(O, {dia: hoje(), oc: [], ocx: '', prev: '', mat: ''});
+  ['o-dia','o-ocx','o-prev','o-mat'].forEach((id) => { $(id).value = O[id.slice(2)] || ''; }); document.querySelectorAll('[data-ooc]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  saveO(); LO.render(); outO(); $('o-msg').textContent = 'Novo dia: o que terminou ontem ficou como "já pronta".';
+});
+
+// ---------- acompanhamento ----------
+const diasEntre = (a, b) => Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 864e5);
+function linhas(box, grupos, vazio) {
+  if (!grupos.length) { box.innerHTML = `<div class="empty">${esc(vazio)}</div>`; return; }
+  const h = hoje();
+  box.innerHTML = grupos.map((g) => { const sem = diasEntre(g.ultimo, h); return `<div class="lr${g.pct >= 100 ? ' ok' : ''}">
+    <div>${esc(g.nome)}<small>${esc(g.sub)} · desde ${esc(br(g.inicio))} (${diasEntre(g.inicio, g.pct >= 100 ? g.ultimo : h) + 1} dias)</small><small class="${sem > 3 && g.pct < 100 ? 'late' : ''}">Último relatório: ${esc(br(g.ultimo))}${sem ? ` · há ${sem} dia${sem > 1 ? 's' : ''}` : ' · hoje'} · ${esc(g.lider)}</small></div>
+    <div class="b"><i style="width:${Math.max(0, Math.min(100, g.pct))}%"></i></div>
+    <div class="v">${esc(g.pct)}%</div></div>`; }).join('');
+}
+function processa(lista) {
+  const docs = lista.filter(Boolean).sort((a, b) => ((a.data || '') + (a.enviadoEm || '') < (b.data || '') + (b.enviadoEm || '') ? -1 : 1));
+  const G = {ind: new Map(), obr: new Map()};
+  docs.forEach((r) => (r.itens || []).forEach((it) => {
+    const m = r.tipo === 'obra' ? G.obr : G.ind;
+    const k = r.tipo === 'obra' ? `${r.obra} | ${it.frente}` : `${it.pedido} | ${it.tipo} | ${it.ident}`;
+    const g = m.get(k) || {inicio: r.data};
+    Object.assign(g, {nome: r.tipo === 'obra' ? `${r.obra} – ${it.frente}` : `${/^os /i.test(String(it.pedido)) ? String(it.pedido).toUpperCase() : 'Pedido ' + it.pedido} · ${it.ident || it.tipo}`, sub: it.ident ? it.tipo : (r.tipo === 'obra' ? it.tipo : 'Indústria'), ultimo: r.data, pct: Number(it.pct) || 0, lider: r.lider || ''});
+    if (r.data < g.inicio) g.inicio = r.data;
+    m.set(k, g);
+  }));
+  const ord = (m) => [...m.values()].sort((a, b) => (a.pct >= 100) - (b.pct >= 100) || (a.ultimo < b.ultimo ? 1 : -1));
+  linhas($('a-ind'), ord(G.ind), 'Nenhum relatório da indústria enviado por este app ainda.');
+  linhas($('a-obr'), ord(G.obr), 'Nenhum relatório de obra enviado por este app ainda.');
+  $('a-msg').textContent = `${docs.length} relatório${docs.length === 1 ? '' : 's'} guardado${docs.length === 1 ? '' : 's'}.`;
+}
+let unsub = null;
+async function acompanhar() {
+  const msg = $('a-msg'); msg.classList.remove('w'); msg.textContent = 'Carregando…';
+  const t = setTimeout(() => { msg.classList.add('w'); msg.textContent = 'Demorando para carregar. Toque em Atualizar.'; }, 10000);
+  if (GAS) {
+    try { const r = await gas('relatoriosApp', CHAVE); clearTimeout(t); processa(r || []); }
+    catch (e) { clearTimeout(t); msg.classList.add('w'); msg.textContent = 'Não foi possível carregar os relatórios.'; }
+    return;
+  }
+  if (!IN_CLAUDE) {
+    if (!CHAVE) { clearTimeout(t); msg.classList.add('w'); msg.textContent = 'Falta a chave de acesso.'; return; }
+    try {
+      const r = await fetch(API + '?k=' + encodeURIComponent(CHAVE) + '&api=relatorios', {cache: 'no-store'}).then((x) => x.json());
+      clearTimeout(t); $('semRede').style.display = 'none';
+      if (r && r.erro) { msg.classList.add('w'); msg.textContent = r.erro === 'chave' ? 'Chave de acesso errada.' : 'O Painel online ainda não recebe relatórios (falta atualizar o Apps Script).'; return; }
+      processa(r.relatorios || []);
+    } catch (e) { clearTimeout(t); msg.classList.add('w'); msg.textContent = 'Sem conexão.'; $('semRede').style.display = 'block'; }
+    return;
+  }
+  const db = await getDb();
+  if (!db) { clearTimeout(t); msg.classList.add('w'); msg.textContent = 'Não foi possível abrir os relatórios guardados (entre na sua conta).'; return; }
+  if (unsub) { try { unsub(); } catch (e) {} }
+  unsub = db.collection('relatorios').onSnapshot((snap) => { clearTimeout(t); processa(snap.docs.map((d) => d.data())); },
+    () => { clearTimeout(t); msg.classList.add('w'); msg.textContent = 'Você não tem acesso aos relatórios guardados.'; });
+}
+$('a-upd').addEventListener('click', acompanhar);
+
+// ---------- abas ----------
+function aba(name) {
+  document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  ['industria','obras','acomp'].forEach((n) => { $('p-' + n).hidden = n !== name; });
+  if (name === 'acomp' && (!unsub || !IN_CLAUDE)) acompanhar();
+}
+document.querySelectorAll('[role=tab]').forEach((b) => b.addEventListener('click', () => { aba(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); }));
+function capa(v) { $('capa').hidden = !v; document.body.style.overflow = v ? 'hidden' : ''; }
+try { $('cp-d').textContent = new Date().toLocaleDateString('pt-BR', {weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'}); } catch (e) {}
+document.querySelectorAll('#capa [data-ir]').forEach((b) => b.addEventListener('click', () => { aba(b.dataset.ir); capa(false); history.replaceState(null, '', '#' + b.dataset.ir); window.scrollTo(0, 0); }));
+document.querySelector('.ah .lg').addEventListener('click', () => capa(true));
+const h0 = location.hash.slice(1); if (['industria','obras','acomp'].includes(h0)) { aba(h0); capa(false); } else capa(true);
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['industria','obras','acomp'].includes(h)) aba(h); });
+
+if (I.dia !== hoje() && I.itens.length) { $('i-msg').classList.add('w'); $('i-msg').textContent = `Estes dados são de ${br(I.dia)}. Toque em "Começar novo dia" para levar as etapas prontas para hoje.`; }
+if (O.dia !== hoje() && O.itens.length) { $('o-msg').classList.add('w'); $('o-msg').textContent = `Estes dados são de ${br(O.dia)}. Toque em "Começar novo dia".`; }
+LI.render(); outI(); LO.render(); outO();
+if (!IN_CLAUDE && !GAS && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
