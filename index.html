@@ -115,7 +115,13 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 .empty{color:var(--mut);background:#fff;border:1px dashed #c9d3e0;border-radius:10px;padding:18px;text-align:center}
 .done{color:var(--ok);font-weight:bold}
 .ex{font-size:13px;color:var(--mut);margin:0 0 10px}
-.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.bh,.brow{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 40px;gap:8px;align-items:center}
+.bh{color:var(--mut);font-size:12px;margin-top:8px}
+.brow{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.brow button{min-height:40px;padding:0;font-size:16px;color:var(--mut)}
+.badd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.badd input{grid-column:1/-1}
+.badd button{background:var(--acc);color:#fff;border:0}
 .out{background:var(--card);border-radius:10px;border-left:6px solid #25d366;padding:12px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
 .out pre{white-space:pre-wrap;word-break:break-word;font:14px/1.5 Arial,sans-serif;background:#f6f8fb;border-radius:8px;padding:10px;margin:10px 0;max-height:60vh;overflow:auto}
 .ob{display:flex;flex-wrap:wrap;gap:8px}
@@ -152,8 +158,11 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
         <div id="i-itens"></div>
         <div class="ext">
           <h2>Blocos</h2>
-          <div class="bl" id="i-blocos"></div>
-          <div class="two"><div><label for="i-beq">Equipe dos blocos</label><input id="i-beq" placeholder="Nomes"></div><div><label for="i-bobs">Observação</label><input id="i-bobs" placeholder="Ex.: entrega de 6.500 H6"></div></div>
+          <p class="ex">Escolha os blocos que estão em produção. A quantidade do dia anterior fica guardada: preencha só o que foi feito hoje.</p>
+          <div class="bh" aria-hidden="true"><span>Bloco</span><span>Dia anterior</span><span>Feito hoje</span><span></span></div>
+          <div id="i-blocos"></div>
+          <div class="badd"><select id="i-bsel" aria-label="Escolher bloco"></select><input id="i-boutro" placeholder="Nome do bloco" aria-label="Nome do outro bloco" hidden><button type="button" id="i-badd">Adicionar bloco</button></div>
+          <div class="two"><div><label for="i-beq">Equipe que trabalhou nos blocos</label><input id="i-beq" placeholder="Nomes"></div><div><label for="i-bobs">Observação</label><input id="i-bobs" placeholder="Ex.: entrega de 6.500 H6"></div></div>
         </div>
         <div class="ext">
           <h2>Manutenção, oficina e apoio</h2>
@@ -294,7 +303,7 @@ const OBRAS = ['Dois A','MRV Bichucher','BS Ville','Lupo','Colmeia Like','Reserv
 const OBRA_PED = {'Dois A':'Pedido 538','MRV Bichucher':'OS 187','BS Ville':'Pedidos 537, 565, 578','Lupo':'OS 201','Colmeia Like':'Pedido 517','Reserva das Garças 2':'Pedido 417','Tenda Messejana':'Pedido 401','MRV La Serena':'OS 200','MRV Ville de Lisboa':'OS 205','MRV Forte Alencar':'Pedido 556','Tenda Laguna Ville':'Pedido 579','Portela':'Pedido 441'};
 const OC_IND = ['Faltou material','Máquina / ferramenta com defeito','Falta de energia','Retrabalho','Aguardando cliente / projeto','Equipe desviada para outra frente'];
 const OC_OBRA = ['Faltou material','Falta de EPI exigido','Chuva','Falta de energia','Equipe barrada / sem integração','Aguardando cliente ou outra equipe','Espaço / acesso limitado','Equipamento com defeito'];
-const BLOCOS = ['H6','B14','Meio-bloco','Ret 6','Meio-fio'];
+const BLOCOS = ["PISO RET H6", "PISO RET H4", "PISO RET H8", "PISO RET H8-MAQ", "PISO RET H8 DRENANTE", "UNISTEIN H6", "UNISTEIN H8-MAQ", "BLOCO ESTRUTURAL 14X19X39", "MEIO BLOCO ESTRUTURAL 14X19X19", "MEIO BLOCO ESTRUTURAL 14X14X19", "BLOCO CANALETA 14X19X39", "MEIO BLOCO CANALETA 14X19X19", "BLOCO VEDAÇÃO 09X19X39", "BLOCO CANALETA VEDAÇÃO 09X19X39", "MEIO FIO DE CONCRETO 100 X 0,10 X 0,30 X 0,07", "CHAPIM DE CONCRETO CPM-01 <> 18 X 12 X 1,00 MT", "CHAPIM DE CONCRETO CPM-02 <> 20 X 15 X 1,00 MT", "CHAPIM DE CONCRETO CPM-03 <> 25 X 20 X 1,00 MT", "CHAPIM DE CONCRETO CPM-04 <> 30 X 25 X 1,00 MT", "RUFO DE CONCRETO RUF-01 <> 3,00 CM X 0,15 CM X 1,00 MT", "RUFO DE CONCRETO RUF-02 <> 3,00 CM X 0,20 CM X 1,00 MT", "RUFO DE CONCRETO RUF-03 <> 3,00 CM X 0,30 CM X 1,00 MT", "COBOGÓ 16 FUROS ANTI CHUVAS 0,40X0,40X0,06", "COBOGÓ ELEMENTO VAZADO 1 FURO 0,25X0,25X0,0", "PISO GRAMA HEXAGONAL 0,24X0,24X06", "PISO GRAMA MODELO JOGO DA VELHA 0,43X033X0,06", "GRELHA DE CONCRETO COM LÂMINAS 20 X 50 X 0,7", "TAMPA DE CONCRETO REDONDA DE 0,60CM", "TAMPA DE CONCRETO QUADRADA DE 0,60CM", "PLACAS VAZADAS DE 1,80M X 0,60CM", "ESTACA DE CONCRETO MOD-2 DE 3,00M", "CANALETA DE CONCRETO DE 1,00M", "CAIXILHO DE CONCRETO REDONDO DE 0,60CM", "CAIXILHO DE CONCRETO REDONDO DE 0,80CM", "CAIXILHO DE CONCRETO REDONDO DE 0,90CM", "CAIXILHO DE CONCRETO QUADRADO DE 0,60CM", "CAIXILHO DE CONCRETO QUADRADO DE 0,80CM", "CAIXA DE PASSAGEM QUADRADA DE 0,20CM", "CAIXA DE PASSAGEM QUADRADA DE 0,60CM", "CAIXA DE PASSAGEM QUADRADA 1,00M X 0,80CM", "BASE CONCRETO PIRÂMIDE DE 0,70CM X 0,40CM", "ANEL DE CONCRETO DE 0,80CM"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
@@ -302,7 +311,7 @@ const br = (s) => s ? s.split('-').reverse().join('/') : '';
 const store = {get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 const KI = 'hidro-relatorio-industria-v1', KO = 'hidro-relatorio-obra-v1';
 const novoAparelho = !store.get(KI);
-const I = Object.assign({dia: hoje(), lider: '', efetivo: '', itens: [], blocos: {}, beq: '', bobs: '', mtx: '', meq: ''}, store.get(KI) || {});
+const I = Object.assign({dia: hoje(), lider: '', efetivo: '', itens: [], bl: [], beq: '', bobs: '', mtx: '', meq: ''}, store.get(KI) || {});
 const O = Object.assign({dia: hoje(), obra: OBRAS[0], outra: '', lider: '', equipe: '', hora: '', itens: [], oc: [], ocx: '', prev: '', mat: ''}, store.get(KO) || {});
 const saveI = () => store.set(KI, I), saveO = () => store.set(KO, O);
 const defOf = (T, t) => T[t] || T[Object.keys(T).pop()];
@@ -466,7 +475,22 @@ $('i-res').addEventListener('mousedown', (ev) => ev.preventDefault());
 $('i-res').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-n]'); if (b) escolhePedido(PEDIDOS.find((p) => p.n === b.dataset.n)); });
 $('i-it').addEventListener('change', escolheItem);
 $('i-nt').innerHTML = Object.keys(T_IND).map((t) => `<option>${esc(t)}</option>`).join('');
-$('i-blocos').innerHTML = BLOCOS.map((b, i) => `<div><label for="ib${i}">${esc(b)}</label><input id="ib${i}" data-b="${esc(b)}" type="number" min="0" inputmode="numeric" placeholder="0"></div>`).join('');
+if (!Array.isArray(I.bl)) I.bl = [];
+function renderBl() {
+  $('i-blocos').innerHTML = I.bl.length ? I.bl.map((b, k) => `<div class="brow"><span>${esc(b.n)}</span><input type="number" min="0" inputmode="numeric" data-bk="${k}" data-bf="ontem" value="${esc(b.ontem)}" placeholder="0" aria-label="${esc(b.n)} dia anterior"><input type="number" min="0" inputmode="numeric" data-bk="${k}" data-bf="hoje" value="${esc(b.hoje)}" placeholder="0" aria-label="${esc(b.n)} feito hoje"><button type="button" data-bdel="${k}" aria-label="Tirar ${esc(b.n)} da lista">✕</button></div>`).join('') : '<div class="empty">Nenhum bloco na lista. Escolha abaixo e toque em "Adicionar bloco".</div>';
+  const usados = I.bl.map((b) => b.n);
+  $('i-bsel').innerHTML = '<option value="">Escolha o bloco</option>' + BLOCOS.filter((n) => !usados.includes(n)).map((n) => `<option>${esc(n)}</option>`).join('') + '<option value="__outro">Outro bloco (digitar o nome)</option>';
+  $('i-boutro').hidden = true;
+}
+$('i-bsel').addEventListener('change', () => { $('i-boutro').hidden = $('i-bsel').value !== '__outro'; if (!$('i-boutro').hidden) $('i-boutro').focus(); });
+$('i-badd').addEventListener('click', () => {
+  const v = $('i-bsel').value === '__outro' ? $('i-boutro').value.trim().toUpperCase() : $('i-bsel').value;
+  if (!v || I.bl.some((b) => b.n === v)) return;
+  I.bl.push({n: v, ontem: '', hoje: ''}); $('i-boutro').value = ''; saveI(); renderBl(); outI();
+});
+$('i-blocos').addEventListener('input', (ev) => { const el = ev.target; if (el.dataset.bk === undefined) return; I.bl[el.dataset.bk][el.dataset.bf] = el.value; saveI(); outI(); });
+$('i-blocos').addEventListener('click', (ev) => { const b = ev.target.closest('[data-bdel]'); if (!b) return; I.bl.splice(Number(b.dataset.bdel), 1); saveI(); renderBl(); outI(); });
+renderBl();
 if (!I.itens.length && novoAparelho) {
   $('i-itens').insertAdjacentHTML('beforebegin', '<p class="ex">Os dois equipamentos abaixo são um exemplo de preenchimento: remova e coloque os seus.</p>');
   I.itens = [{id: 1, pedido: '583', tipo: 'TDQ', ident: '', cliente: '', equipe: 'Eduardo, Rogério', et: {0:'pronta',1:'pronta',2:'pronta',3:'pronta',4:'pronta',5:'hoje',6:'hoje',7:'and'}, ant: {}, hj: {}, total: '', oc: [], obs: '', extra: ''},
@@ -485,8 +509,8 @@ function outI() {
     L.push(p >= 100 ? '*100% concluído – pronto para carregar*' : `*${p}% concluído*`);
     if ((it.oc || []).length || it.obs) L.push(`Ocorrência: ${[...(it.oc || []), it.obs].filter(Boolean).join('; ')}`);
   });
-  const bl = BLOCOS.filter((b) => Number(I.blocos[b]) > 0).map((b) => `${I.blocos[b]} ${b}`);
-  if (bl.length || I.bobs) { L.push('', '*BLOCOS*'); if (I.beq) L.push(`Equipe: ${I.beq}`); if (bl.length) L.push(`Produção: ${bl.join(', ')}`); if (I.bobs) L.push(I.bobs); }
+  const bl = I.bl.filter((b) => Number(b.hoje) > 0 || Number(b.ontem) > 0).map((b) => `• ${b.n}: ${Number(b.hoje) || 0} hoje${b.ontem !== '' ? ` (dia anterior: ${Number(b.ontem) || 0})` : ''}`);
+  if (bl.length || I.bobs) { L.push('', '*BLOCOS*'); if (I.beq) L.push(`Equipe: ${I.beq}`); L.push(...bl); if (I.bobs) L.push(I.bobs); }
   if (I.mtx) { L.push('', '*MANUTENÇÃO / OFICINA*'); if (I.meq) L.push(`Equipe: ${I.meq}`); L.push(I.mtx); }
   L.push('', 'Evidências nas câmeras.');
   $('i-txt').textContent = L.join('\n');
@@ -494,7 +518,6 @@ function outI() {
 }
 const LI = makeList({S: I, T: T_IND, box: $('i-itens'), save: saveI, ocs: OC_IND, out: outI, titulo: (it) => `${/^os /i.test(it.pedido) ? it.pedido.toUpperCase() : 'Pedido ' + it.pedido} · ${it.ident || it.tipo}`, empty: 'Nenhum equipamento ainda. Coloque o pedido e o tipo acima e toque em "Adicionar equipamento".'});
 [['i-dia','dia'],['i-lider','lider'],['i-efetivo','efetivo'],['i-beq','beq'],['i-bobs','bobs'],['i-mtx','mtx'],['i-meq','meq']].forEach(([id, k]) => { $(id).value = I[k] || ''; $(id).addEventListener('input', () => { I[k] = $(id).value; saveI(); outI(); }); });
-document.querySelectorAll('[data-b]').forEach((el) => { el.value = I.blocos[el.dataset.b] || ''; el.addEventListener('input', () => { I.blocos[el.dataset.b] = el.value; saveI(); outI(); }); });
 $('i-add').addEventListener('submit', (ev) => {
   ev.preventDefault(); const p = $('i-np').value.trim(); if (!p) return;
   I.itens.push({id: Date.now(), pedido: p, tipo: $('i-nt').value, ident: $('i-ni').value.trim(), cliente: $('i-nc').value.trim(), equipe: '', et: {}, ant: {}, hj: {}, total: '', oc: [], obs: '', extra: ''});
@@ -504,12 +527,12 @@ $('i-cp').addEventListener('click', () => copy($('i-txt'), $('i-msg')));
 $('i-wa').addEventListener('click', () => {
   if (!I.lider) { $('i-msg').classList.add('w'); }
   guardar({tipo: 'industria', data: I.dia, local: 'industria', lider: I.lider || '(sem nome)', efetivo: I.efetivo || '', texto: $('i-txt').textContent,
-    itens: I.itens.map((it) => resumo(T_IND, it, 'industria', {pedido: it.pedido})), blocos: I.blocos, manutencao: I.mtx || ''}, $('i-msg'));
+    itens: I.itens.map((it) => resumo(T_IND, it, 'industria', {pedido: it.pedido})), blocos: I.bl.filter((b) => Number(b.hoje) > 0).map((b) => ({bloco: b.n, hoje: Number(b.hoje) || 0, diaAnterior: Number(b.ontem) || 0})), equipeBlocos: I.beq || '', manutencao: I.mtx || ''}, $('i-msg'));
 });
 confirmBtn($('i-novo'), 'Começar novo dia', () => {
-  I.itens = nextDay(T_IND, I.itens); Object.assign(I, {dia: hoje(), efetivo: '', blocos: {}, bobs: '', mtx: ''});
-  ['i-dia','i-efetivo','i-bobs','i-mtx'].forEach((id) => { $(id).value = I[id.slice(2)] || ''; }); document.querySelectorAll('[data-b]').forEach((el) => { el.value = ''; });
-  saveI(); LI.render(); outI(); $('i-msg').textContent = 'Novo dia: o que terminou ontem ficou como "já pronta" e o que chegou a 100% saiu da lista.';
+  I.itens = nextDay(T_IND, I.itens); I.bl = I.bl.map((b) => ({n: b.n, ontem: b.hoje !== '' ? b.hoje : '0', hoje: ''})); Object.assign(I, {dia: hoje(), efetivo: '', bobs: '', mtx: ''});
+  ['i-dia','i-efetivo','i-bobs','i-mtx'].forEach((id) => { $(id).value = I[id.slice(2)] || ''; }); renderBl();
+  saveI(); LI.render(); outI(); $('i-msg').textContent = 'Novo dia: o que terminou ontem ficou como "já pronta", o que chegou a 100% saiu da lista e os blocos de ontem foram para "Dia anterior".';
 });
 
 // ---------- obras ----------
