@@ -122,6 +122,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 .badd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 .badd input{grid-column:1/-1}
 .badd button{background:var(--acc);color:#fff;border:0}
+.bv{text-align:center;font-weight:600;color:var(--mut);background:#eef2f7;border-radius:8px;padding:10px 0}
 .out{background:var(--card);border-radius:10px;border-left:6px solid #25d366;padding:12px;box-shadow:0 2px 6px rgba(13,42,92,.08)}
 .out pre{white-space:pre-wrap;word-break:break-word;font:14px/1.5 Arial,sans-serif;background:#f6f8fb;border-radius:8px;padding:10px;margin:10px 0;max-height:60vh;overflow:auto}
 .ob{display:flex;flex-wrap:wrap;gap:8px}
@@ -158,7 +159,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
         <div id="i-itens"></div>
         <div class="ext">
           <h2>Blocos</h2>
-          <p class="ex">Escolha os blocos que estão em produção. A quantidade do dia anterior fica guardada: preencha só o que foi feito hoje.</p>
+          <p class="ex">Escolha os blocos que estão em produção. A quantidade do dia anterior vem sozinha e não pode ser mudada: preencha só o que foi feito hoje.</p>
           <div class="bh" aria-hidden="true"><span>Bloco</span><span>Dia anterior</span><span>Feito hoje</span><span></span></div>
           <div id="i-blocos"></div>
           <div class="badd"><select id="i-bsel" aria-label="Escolher bloco"></select><input id="i-boutro" placeholder="Nome do bloco" aria-label="Nome do outro bloco" hidden><button type="button" id="i-badd">Adicionar bloco</button></div>
@@ -477,7 +478,7 @@ $('i-it').addEventListener('change', escolheItem);
 $('i-nt').innerHTML = Object.keys(T_IND).map((t) => `<option>${esc(t)}</option>`).join('');
 if (!Array.isArray(I.bl)) I.bl = [];
 function renderBl() {
-  $('i-blocos').innerHTML = I.bl.length ? I.bl.map((b, k) => `<div class="brow"><span>${esc(b.n)}</span><input type="number" min="0" inputmode="numeric" data-bk="${k}" data-bf="ontem" value="${esc(b.ontem)}" placeholder="0" aria-label="${esc(b.n)} dia anterior"><input type="number" min="0" inputmode="numeric" data-bk="${k}" data-bf="hoje" value="${esc(b.hoje)}" placeholder="0" aria-label="${esc(b.n)} feito hoje"><button type="button" data-bdel="${k}" aria-label="Tirar ${esc(b.n)} da lista">✕</button></div>`).join('') : '<div class="empty">Nenhum bloco na lista. Escolha abaixo e toque em "Adicionar bloco".</div>';
+  $('i-blocos').innerHTML = I.bl.length ? I.bl.map((b, k) => `<div class="brow"><span>${esc(b.n)}</span>${b.trava ? `<span class="bv" title="Veio do dia anterior: não pode ser alterado">${esc(b.ontem || '0')}</span>` : `<input type="number" min="0" inputmode="numeric" data-bk="${k}" data-bf="ontem" value="${esc(b.ontem)}" placeholder="0" aria-label="${esc(b.n)} dia anterior">`}<input type="number" min="0" inputmode="numeric" data-bk="${k}" data-bf="hoje" value="${esc(b.hoje)}" placeholder="0" aria-label="${esc(b.n)} feito hoje"><button type="button" data-bdel="${k}" aria-label="Tirar ${esc(b.n)} da lista">✕</button></div>`).join('') : '<div class="empty">Nenhum bloco na lista. Escolha abaixo e toque em "Adicionar bloco".</div>';
   const usados = I.bl.map((b) => b.n);
   $('i-bsel').innerHTML = '<option value="">Escolha o bloco</option>' + BLOCOS.filter((n) => !usados.includes(n)).map((n) => `<option>${esc(n)}</option>`).join('') + '<option value="__outro">Outro bloco (digitar o nome)</option>';
   $('i-boutro').hidden = true;
@@ -530,7 +531,7 @@ $('i-wa').addEventListener('click', () => {
     itens: I.itens.map((it) => resumo(T_IND, it, 'industria', {pedido: it.pedido})), blocos: I.bl.filter((b) => Number(b.hoje) > 0).map((b) => ({bloco: b.n, hoje: Number(b.hoje) || 0, diaAnterior: Number(b.ontem) || 0})), equipeBlocos: I.beq || '', manutencao: I.mtx || ''}, $('i-msg'));
 });
 confirmBtn($('i-novo'), 'Começar novo dia', () => {
-  I.itens = nextDay(T_IND, I.itens); I.bl = I.bl.map((b) => ({n: b.n, ontem: b.hoje !== '' ? b.hoje : '0', hoje: ''})); Object.assign(I, {dia: hoje(), efetivo: '', bobs: '', mtx: ''});
+  I.itens = nextDay(T_IND, I.itens); I.bl = I.bl.map((b) => ({n: b.n, ontem: b.hoje !== '' ? b.hoje : '0', hoje: '', trava: true})); Object.assign(I, {dia: hoje(), efetivo: '', bobs: '', mtx: ''});
   ['i-dia','i-efetivo','i-bobs','i-mtx'].forEach((id) => { $(id).value = I[id.slice(2)] || ''; }); renderBl();
   saveI(); LI.render(); outI(); $('i-msg').textContent = 'Novo dia: o que terminou ontem ficou como "já pronta", o que chegou a 100% saiu da lista e os blocos de ontem foram para "Dia anterior".';
 });
